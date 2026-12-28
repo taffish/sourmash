@@ -1,7 +1,7 @@
 [package]
 name = "sourmash"
 kind = "tool"
-version = "4.9.4"
+version = "4.10.0"
 release = 1
 license = "Apache-2.0"
 main = "src/main.taf"
@@ -17,7 +17,7 @@ pipe = true
 command_mode = true
 
 [container]
-image = "ghcr.io/taffish/sourmash:4.9.4-r1"
+image = "ghcr.io/taffish/sourmash:4.10.0-r1"
 dockerfile = "docker/Dockerfile"
 build_platforms = "linux/amd64"
 
@@ -25,7 +25,7 @@ build_platforms = "linux/amd64"
 domain = "bio"
 categories = ["kmer", "sketching", "metagenomics", "genomics", "sequence-comparison"]
 keywords = ["sourmash", "FracMinHash", "MinHash", "sketch", "k-mer", "metagenomics", "genomics", "ANI", "gather", "search"]
-description = "sourmash 4.9.4 command-line and Python runtime for k-mer sketching, comparison, search, gather, and taxonomy workflows with user-provided signature databases."
+description = "sourmash 4.10.0 command-line and Python runtime for k-mer sketching, comparison, search, gather, and taxonomy workflows with user-provided signature databases."
 
 [upstream]
 name = "sourmash"
@@ -33,11 +33,11 @@ type = "github"
 repo = "sourmash-bio/sourmash"
 homepage = "https://sourmash.bio/"
 repository = "https://github.com/sourmash-bio/sourmash"
-release_url = "https://github.com/sourmash-bio/sourmash/releases/tag/v4.9.4"
-downloads = "https://pypi.org/project/sourmash/4.9.4/"
-version = "4.9.4"
+release_url = "https://github.com/sourmash-bio/sourmash/releases/tag/v4.10.0"
+downloads = "https://pypi.org/project/sourmash/4.10.0/"
+version = "4.10.0"
 license = "BSD-3-Clause"
-citation = "Pierce-Ward et al. sourmash v4: A multitool to quickly search, compare, and analyze genomic and metagenomic data sets. Journal of Open Source Software 9(98):6830 (2024)."
+citation = "Irber et al. sourmash v4: A multitool to quickly search, compare, and analyze genomic and metagenomic data sets. Journal of Open Source Software 9(98):6830 (2024)."
 doi = "10.21105/joss.06830"
 watch = "tags"
 strip_prefix = "v"
@@ -46,4 +46,4 @@ strip_prefix = "v"
 backend = "docker"
 timeout = 180
 exist = ["sourmash", "python", "python3", "bash", "sh", "gzip"]
-test = ["sourmash --version 2>&1 | grep -Fx 'sourmash 4.9.4' >/dev/null && python -c 'import importlib.metadata as md; import sourmash, screed, numpy, scipy, matplotlib, cffi, redis, ipfshttpclient; print(md.version(\"sourmash\"))' | grep -Fx '4.9.4' >/dev/null", "sourmash --help 2>&1 | grep -F 'sourmash' >/dev/null && sourmash sketch dna --help 2>&1 | grep -F 'sourmash sketch dna' >/dev/null && sourmash compare --help 2>&1 | grep -F 'sourmash compare' >/dev/null && sourmash search --help 2>&1 | grep -F 'sourmash search' >/dev/null && sourmash tax --help 2>&1 | grep -F 'sourmash tax' >/dev/null", "tmp=/tmp/taf-sourmash-workflow-$$; rm -rf \"$tmp\"; /opt/sourmash/share/testdata/sourmash_smoke.sh \"$tmp\" && test -s \"$tmp/a.sig\" && test -s \"$tmp/b.sig\" && test -s \"$tmp/cmp\" && test -s \"$tmp/cmp.matrix.png\" && test -s \"$tmp/search.txt\" && grep -F 'sample_a' \"$tmp/search.txt\" >/dev/null && rm -rf \"$tmp\""]
+test = ["v=$(sourmash --version 2>&1) && test \"$v\" = 'sourmash 4.10.0' && python -c 'import sourmash, screed, numpy, scipy, matplotlib, cffi, redis, ipfshttpclient; assert sourmash.VERSION == \"4.10.0\"'", "set -e; for cmd in 'sourmash' 'sourmash sketch dna' 'sourmash compare' 'sourmash search' 'sourmash tax'; do text=$($cmd --help 2>&1) || { rc=$?; printf '%s\\n' \"$text\" >&2; exit \"$rc\"; }; printf '%s\\n' \"$text\" | grep -F \"$cmd\" >/dev/null; done", "set -e; tmp=$(mktemp -d /tmp/taf-sourmash.XXXXXXXX); trap 'rm -rf -- \"$tmp\"' EXIT; /opt/sourmash/share/testdata/sourmash_smoke.sh \"$tmp/work\""]

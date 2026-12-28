@@ -2,8 +2,22 @@
 set -eu
 
 outdir="${1:-/tmp/taf-sourmash-smoke}"
-rm -rf "$outdir"
-mkdir -p "$outdir"
+# Refuse an occupied path, including a symlink. Never remove caller data.
+mkdir -m 700 -- "$outdir"
+
+run_check() {
+    stage=$1
+    shift
+    log="$outdir/$stage.log"
+    if "$@" >"$log" 2>&1; then
+        return 0
+    else
+        code=$?
+        printf 'smoke-stage=%s exit=%s\n' "$stage" "$code" >&2
+        tail -n 80 "$log" >&2 || :
+        exit "$code"
+    fi
+}
 
 python - "$outdir" <<'PY'
 import pathlib
@@ -27,51 +41,27 @@ for name, seq in [("sample_a", seq_a), ("sample_b", seq_b)]:
             fp.write(seq[start:start + 80] + "\n")
 PY
 
-sourmash sketch dna \
-  -p k=21,scaled=1 \
-  --name sample_a \
-  -o "$outdir/a.sig" \
-  "$outdir/sample_a.fa" \
-  >"$outdir/sketch-a.log" 2>&1
+for name in a b; do
+    run_check "sketch-$name" sourmash sketch dna \
+      -p k=21,scaled=1 --name "sample_$name" \
+      -o "$outdir/$name.sig" "$outdir/sample_$name.fa"
+    grep -F "sample_$name" "$outdir/$name.sig" >/dev/null
+done
+run_check describe sourmash sig describe "$outdir/a.sig"
+mv "$outdir/describe.log" "$outdir/describe.txt"
+grep -F sample_a "$outdir/describe.txt" >/dev/null
 
-sourmash sketch dna \
-  -p k=21,scaled=1 \
-  --name sample_b \
-  -o "$outdir/b.sig" \
-  "$outdir/sample_b.fa" \
-  >"$outdir/sketch-b.log" 2>&1
-
-test -s "$outdir/a.sig"
-test -s "$outdir/b.sig"
-grep -F "sample_a" "$outdir/a.sig" >/dev/null
-grep -F "sample_b" "$outdir/b.sig" >/dev/null
-
-sourmash sig describe "$outdir/a.sig" >"$outdir/describe.txt" 2>&1
-grep -F "sample_a" "$outdir/describe.txt" >/dev/null
-
-sourmash compare \
-  "$outdir/a.sig" "$outdir/b.sig" \
-  -k 21 \
-  -o "$outdir/cmp" \
-  >"$outdir/compare.log" 2>&1
-
+run_check compare sourmash compare "$outdir/a.sig" "$outdir/b.sig" -k 21 -o "$outdir/cmp"
 test -s "$outdir/cmp"
-
 (
-  cd "$outdir"
-  sourmash plot cmp --labels > plot.log 2>&1
+    cd -- "$outdir"
+    outdir=.
+    run_check plot sourmash plot cmp --labels
 )
-
 test -s "$outdir/cmp.matrix.png"
 test -s "$outdir/cmp.dendro.png"
 
-sourmash search \
-  "$outdir/a.sig" \
-  "$outdir/a.sig" "$outdir/b.sig" \
-  --threshold 0 \
-  >"$outdir/search.txt" 2>&1
-
-test -s "$outdir/search.txt"
-grep -F "sample_a" "$outdir/search.txt" >/dev/null
-
+run_check search sourmash search "$outdir/a.sig" "$outdir/a.sig" "$outdir/b.sig" --threshold 0
+mv "$outdir/search.log" "$outdir/search.txt"
+grep -F sample_a "$outdir/search.txt" >/dev/null
 echo "sourmash smoke ok"
