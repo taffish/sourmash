@@ -1,12 +1,39 @@
-# taf-sourmash
+# sourmash
 
-TAFFISH tool package **sourmash 4.10.0-r1** runs the upstream command and
-Python API for working with MinHash and FracMinHash signatures. The image
-is `ghcr.io/taffish/sourmash:4.10.0-r1` for `linux/amd64`.
+sourmash creates compact signatures from sequences and compares them with one another or with a reference database.
 
-## Install and check the command
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-After the package appears in your Hub index, choose the exact version.
+**TAFFISH Tool** · `sourmash` · `4.10.0-r1` · [Upstream](https://sourmash.bio/) · [TAFFISH Hub](https://taffish.github.io/en/apps/sourmash/4.10.0-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## Installation
+
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`.
+
+```sh
+taf update
+taf install sourmash 4.10.0-r1
+```
+
+## Quick Start
+
+Start with a signature at `demo/a.sig` or substitute your own file.
+
+```sh
+taf-sourmash-v4.10.0-r1 sourmash sig describe demo/a.sig
+```
+
+Read the signature description and sketch metadata in the terminal.
+
+## Usage
+
+### Install and check the command
+
+Refresh your Hub index and install the exact version.
 
 ```sh
 taf update
@@ -32,7 +59,7 @@ The first non-option word selects an executable even after `--`, so
 `taf-sourmash sketch dna` asks the runtime to find a program named
 `sketch`. Include `sourmash` before its subcommands.
 
-## A self-contained check
+### A self-contained check
 
 Start in a writable project directory with fresh output names.
 The helper makes a new `demo` directory and refuses existing files,
@@ -53,7 +80,17 @@ The ZIP contains both signatures and a manifest. The name list contains
 For streaming, pass a signature on standard input to `taf-sourmash sourmash
 sig cat -` and keep diagnostics on standard error.
 
-## Local inputs and outputs
+### TAFFISH help
+
+```sh
+taf-sourmash-v4.10.0-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/sourmash/4.10.0-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Local inputs and outputs
 
 The first example needs a compressed input file. The next two use two
 existing, compatible k=31 signatures and a writable output directory.
@@ -88,7 +125,52 @@ descriptor. Copy complete collections before append, migration or
 conversion. Verify that the result reopens and contains the intended
 records. Preserve originals until this check succeeds.
 
-## Limits and diagnostics
+## Technical Details
+
+Release: [v4.10.0-r1](https://github.com/taffish/sourmash/tree/v4.10.0-r1) · [Package manifest](https://github.com/taffish/sourmash/blob/4293b5b27beb1433743a4fdc3e4cefb0dabb5d09/taffish.toml) · Image: `ghcr.io/taffish/sourmash:4.10.0-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH tool package **sourmash 4.10.0-r1** runs the upstream command and
+Python API for working with MinHash and FracMinHash signatures. The image
+is `ghcr.io/taffish/sourmash:4.10.0-r1` for `linux/amd64`.
+
+</details>
+
+<details>
+<summary>Platforms and external resources</summary>
+
+Choose one backend available on the host.
+
+```sh
+TAFFISH_CONTAINER_BACKEND=docker taf-sourmash sourmash --version
+TAFFISH_CONTAINER_BACKEND=podman taf-sourmash sourmash --version
+TAFFISH_CONTAINER_BACKEND=apptainer taf-sourmash sourmash --version
+```
+
+Docker and Podman request `--platform linux/amd64`. Both require AMD64
+emulation on an ARM host. Native Linux ARM64 failed during packaging
+with exit 139 on import or command shutdown, even when the version was
+printed. Use Linux AMD64 if emulation is unavailable. Apptainer uses a
+matching AMD64 SIF on Linux. Allow writes to the project output directory
+and temporary storage for caches. The interpreter disables user site
+packages and bytecode writes. OpenMP and OpenBLAS default to one thread.
+
+For local checks, the demo creates a small collection offline. For other
+uses, obtain a compatible signature collection and any matching taxonomy
+table from the data provider. Verify checksums, version, molecule type,
+k, scaling and identifiers. Put the files and their companions under the
+mounted project path. Check visibility using `--compile` and pass paths
+explicitly. No reference databases, taxonomy collections, third-party
+sourmash plugins, Redis or IPFS services are included. Using a client
+with an outside service can transmit data to that endpoint.
+
+</details>
+
+## Troubleshooting
+
+### Limits and diagnostics
 
 **Converting SBT storage.** Work on a complete copy of the SBT JSON
 descriptor and its companion storage. Give `storage convert` a new ZIP
@@ -214,34 +296,13 @@ interpreted by a shell before Python starts. Prefer trusted simple paths
 and script files, inspect `--compile` and keep untrusted text out of
 command arguments.
 
-## Platforms and external resources
+## License and Citation
 
-Choose one backend available on the host.
+TAFFISH packaging: `Apache-2.0`.
 
-```sh
-TAFFISH_CONTAINER_BACKEND=docker taf-sourmash sourmash --version
-TAFFISH_CONTAINER_BACKEND=podman taf-sourmash sourmash --version
-TAFFISH_CONTAINER_BACKEND=apptainer taf-sourmash sourmash --version
-```
+Upstream license information: BSD-3-Clause.
 
-Docker and Podman request `--platform linux/amd64`. Both require AMD64
-emulation on an ARM host. Native Linux ARM64 failed during packaging
-with exit 139 on import or command shutdown, even when the version was
-printed. Use Linux AMD64 if emulation is unavailable. Apptainer uses a
-matching AMD64 SIF on Linux. Allow writes to the project output directory
-and temporary storage for caches. The interpreter disables user site
-packages and bytecode writes. OpenMP and OpenBLAS default to one thread.
-
-For local checks, the demo creates a small collection offline. For other
-uses, obtain a compatible signature collection and any matching taxonomy
-table from the data provider. Verify checksums, version, molecule type,
-k, scaling and identifiers. Put the files and their companions under the
-mounted project path. Check visibility using `--compile` and pass paths
-explicitly. No reference databases, taxonomy collections, third-party
-sourmash plugins, Redis or IPFS services are included. Using a client
-with an outside service can transmit data to that endpoint.
-
-## Distribution and attribution
+### Distribution and attribution
 
 The image installs the [official PyPI distribution](https://pypi.org/project/sourmash/4.10.0/)
 with the storage extra, matching the
@@ -260,3 +321,7 @@ disclaimer and smhasher notice are included in
 Cite [Irber et al., JOSS 9(98), 6830 (2024)](https://joss.theoj.org/papers/10.21105/joss.06830)
 and the resources you use. For earlier work see
 [Brown and Irber (2016)](https://doi.org/10.21105/joss.00027).
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
