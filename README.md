@@ -8,6 +8,10 @@ sourmash creates compact signatures from sequences and compares them with one an
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**sourmash 4.10.0** provides `sourmash` for the command line and `import sourmash` in **Python 3.12.16** through `python`. Put actions such as `sketch` after `sourmash`. Supply your own reference collections.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
