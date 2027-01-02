@@ -2,9 +2,14 @@
 
 sourmash creates compact signatures from sequences and compares them with one another or with a reference database.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+sourmash is developed by the [sourmash project](https://sourmash.bio/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `sourmash` · `4.10.0-r1` · [Upstream](https://sourmash.bio/) · [TAFFISH Hub](https://taffish.github.io/en/apps/sourmash/4.10.0-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `sourmash` · `4.10.0-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/sourmash/4.10.0-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/sourmash) and [GHCR](https://github.com/taffish/sourmash/pkgs/container/sourmash).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
