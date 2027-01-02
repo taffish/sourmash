@@ -8,7 +8,7 @@ sourmash is developed by the [sourmash project](https://sourmash.bio/). [TAFFISH
 
 **TAFFISH Tool** · `sourmash` · `4.10.0-r1`
 
-📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/sourmash/4.10.0-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/sourmash/4.10.0-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/sourmash) and [GHCR](https://github.com/taffish/sourmash/pkgs/container/sourmash).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
